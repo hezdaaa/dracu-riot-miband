@@ -1,0 +1,7 @@
+{
+  "name": "dracu-riot-miband",
+  "private": true,
+  "devDependencies": {
+    "aiot-toolkit": "^2.0.5"
+  }
+}

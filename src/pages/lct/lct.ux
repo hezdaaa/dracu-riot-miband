@@ -92,15 +92,20 @@
         <img class="last-btn" src="/common/back.png" onclick="last"></img>
         <img class="enter-btn" src="/common/go.png" onclick="enter"></img>
 
+        <!-- 页面切换遮罩（fx 风格横向布帘） -->
+        <div class="page-transition-mask" if="{{maskVisible}}" style="left: {{maskX}}px;">
+</div>
     </div>
 </template>
 
 <script>
 import storage from '@system.storage'
-import router from '@system.router'
+import { initMask, enterPage, goPage, goBack as navBack, resetNav } from '../../common/nav.js'
 
 export default {
   "data": {
+    "maskVisible": false,
+    "maskX": 0,
     "page": 1,
     "commonChapters": [
       {"line": 1, "label": "序幕a 开始"},
@@ -188,15 +193,23 @@ export default {
             });
         });
         console.log('进度设置成功');
-        router.push({ uri: 'pages/detail' });
+        goPage(this, 'pages/detail');
     } catch (error) {
         console.error('进度设置失败:', error);
     }
     },
+    onInit() {
+        initMask(this);
+    },
+
+    onShow() {
+        enterPage(this);
+    },
+    onHide() {
+        resetNav(this);
+    },
     back(){
-        router.back({
-            uri:'pages/more',
-        })
+        navBack(this);
     },
     last() {
         if (this.page > 1) {
@@ -221,6 +234,20 @@ export default {
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
+    position: relative;
+}
+/* 页面切换遮罩（fx 风格横向布帘） */
+.page-transition-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 336px;
+    height: 480px;
+    background-color: #000000;
+    z-index: 3000;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 .page1 {
     background-color: #ffffff00;
